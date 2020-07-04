@@ -36,7 +36,7 @@ This approach help save bandwidth, compute and memory resource on the resource s
 
 ## Cloud Storage model
 
-We will be using 3 different cloud storage buckets with different privileges and access patterns:
+We will be using 3 different cloud storage buckets with different privileges and access patterns. Each bucket will be based on **Least Privilege Security Principle**
 * ### Temporary Bucket: 
 Each file will be first uploaded in this bucket. Once a file is uploaded in this bucket, an event will be raised via cloud storage and a lambda function will be triggered, which will be responsible for sanitising and compressing the file and moving it to the permanent bucket.
 This will be a private bucket.
@@ -48,3 +48,12 @@ This is where a publicly shared files are kept. When a user wants to share one o
 ## Database Migrations
 
 We will be using liquibase to manage database migrations.
+
+
+# Use Cases
+
+## File Upload
+![FileUpload](https://user-images.githubusercontent.com/8871029/86509041-952a2280-be02-11ea-8ffc-62aeaf3c0228.png)
+
+## Share file Publicly
+![FileSharing](https://user-images.githubusercontent.com/8871029/86509254-2352d880-be04-11ea-89e1-0501adb9e39d.png)
